@@ -1,0 +1,22 @@
+name: Build RMZ
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Ekstrak project
+      run: unzip -q RMZ_MENU_project.zip
+    - name: Download AML template
+      run: |
+        curl -L -o aml.zip https://github.com/RusJJ/AndroidModLoader/archive/refs/heads/main.zip
+        unzip -q aml.zip
+        mv AndroidModLoader-main/mod RMZ_MENU_project/mod
+    - uses: nttld/setup-ndk@v1
+      with:
+        ndk-version: r24
+    - name: Build
+      working-directory: RMZ_MENU_project
+      run: ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=./Android.mk NDK_APPLICATION_
