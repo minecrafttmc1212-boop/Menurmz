@@ -14,6 +14,10 @@ jobs:
         curl -L -o aml.zip https://github.com/RusJJ/AndroidModLoader/archive/refs/heads/main.zip
         unzip -q aml.zip
         mv AndroidModLoader-main/mod RMZ_MENU_project/mod
+    - name: Download stb
+      run: |
+        mkdir -p RMZ_MENU_project/stb
+        curl -L -o RMZ_MENU_project/stb/stb_sprintf.h https://raw.githubusercontent.com/nothings/stb/master/stb_sprintf.h
     - uses: nttld/setup-ndk@v1
       with:
         ndk-version: r24
